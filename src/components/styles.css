@@ -1,75 +1,22 @@
-/* Add this to center the component on the page */
-/* body, html, #root {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  min-height: 100vh;  
-  display: flex;
-  justify-content: center; 
-  align-items: center;    
-  background-color: #e0e5ec; /*  
-} */
+/* src/components/styles.css */
 
-/* General styling for the component container */
-/* Add this new CSS to your existing styles.css file */
-
-.back-button {
-  /* Positioning */
-  position: absolute; /* Position relative to the .container */
-  bottom: 20px;
-  left: 20px;
-
-  /* Layout */
-  display: flex;
-  align-items: center;
-  gap: 8px; /* Space between icon and text */
-
-  /* Appearance */
-  background: none;
-  border: none;
-  font-family: 'Arial', sans-serif;
-  font-size: 1rem;
-  font-weight: bold;
-  color: #8a9ab0; /* A soft, non-intrusive color */
-  cursor: pointer;
-  padding: 10px;
-  border-radius: 8px;
-  transition: all 0.2s ease-in-out;
-}
-
-.back-button:hover {
-  background-color: rgba(163, 177, 198, 0.3); /* Subtle hover effect */
-  color: #4a5668; /* Darken text on hover */
-}
-
-/* Style for the SVG icon inside the button */
-.back-button svg {
-  stroke: #8a9ab0; /* Make sure the icon has the same initial color */
-  transition: stroke 0.2s ease-in-out;
-}
-
-.back-button:hover svg {
-  stroke: #4a5668; /* Darken icon on hover */
-}
+/* General styling for the component container (SHARED) */
 .container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   padding: 40px;
   background-color: #e0e5ec;
   border-radius: 20px;
-  box-shadow: 9px 9px 16px rgb(163, 177, 198, 0.6),
-    -9px -9px 16px rgba(255, 255, 255, 0.5);
+  box-shadow: 9px 9px 16px rgb(163, 177, 198, 0.6), -9px -9px 16px rgba(255, 255, 255, 0.5);
   font-family: 'Arial', sans-serif;
-  width: 350px;
-  /* Removed margin: 50px auto; as flexbox now handles centering */
+  width: 400px;
+  min-height: 500px;
   position: relative;
-  overflow: hidden;
- 
+  overflow: visible;
 }
 
-/* Styling for the count display */
+/* --- Count Display for About.jsx --- */
 .count-display {
   font-size: 6rem;
   font-weight: bold;
@@ -78,13 +25,37 @@
   text-shadow: 1px 1px 1px #fff, -1px -1px 1px #babecc;
 }
 
-/* Container for the buttons */
+/* --- Goal Setter and Timer Buttons (for About.jsx) --- */
+.goal-setter {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.goal-input {
+  font-size: 1.2rem;
+  width: 80px;
+  padding: 10px;
+  text-align: center;
+  border: none;
+  border-radius: 8px;
+  color: #4a5668;
+  background-color: #e0e5ec;
+  box-shadow: inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #ffffff;
+}
+
+.goal-input::-webkit-outer-spin-button,
+.goal-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
 .button-group {
   display: flex;
   gap: 20px;
 }
 
-/* General 3D button styling */
 .button-3d {
   border: none;
   padding: 15px 30px;
@@ -112,9 +83,62 @@
 .stop-button { color: #c94040; }
 .reset-button { color: #4a68af; }
 
-/* === NEW CSS FOR CUSTOM ALERT === */
+/* --- Footer and Navigation (SHARED) --- */
+.footer-container {
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
-/* Full-screen overlay to dim the background */
+.footer-message {
+  color: #246ed6ff;
+  font-size: 0.9rem;
+}
+
+.navigation-footer {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.back-button, .next-button, .todo-toggle-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  font-family: 'Arial', sans-serif;
+  font-size: 1rem;
+  font-weight: bold;
+  /* color: #8a9ab0; */
+  color: #4a68af;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 8px;
+  transition: all 0.2s ease-in-out;
+  text-decoration: none;
+}
+
+.back-button:hover, .next-button:hover, .todo-toggle-button:hover {
+  background-color: rgba(163, 177, 198, 0.3);
+  color: #4a5668;
+}
+
+.back-button svg, .next-button svg, .todo-toggle-button svg {
+  stroke: #8a9ab0;
+  transition: stroke 0.2s ease-in-out;
+}
+
+.back-button:hover svg, .next-button:hover svg, .todo-toggle-button:hover svg {
+  stroke: #4a5668;
+}
+
+/* --- Alert Box (SHARED) --- */
 .alert-overlay {
   position: fixed;
   top: 0;
@@ -128,9 +152,8 @@
   z-index: 1000;
 }
 
-/* The actual alert box */
 .alert-box {
-  background: linear-gradient(145deg, #e55a5a, #c34b4b);
+  background: linear-gradient(145deg, #2a9d8f, #264653);
   color: white;
   padding: 30px 40px;
   border-radius: 15px;
@@ -147,7 +170,6 @@
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
 }
 
-/* Button inside the custom alert */
 .alert-box button {
   border: none;
   padding: 10px 25px;
@@ -155,7 +177,7 @@
   font-weight: bold;
   border-radius: 8px;
   background-color: #f0f0f0;
-  color: #c34b4b;
+  color: #264653;
   cursor: pointer;
   transition: background-color 0.2s;
 }
@@ -163,161 +185,3 @@
 .alert-box button:hover {
   background-color: #dcdcdc;
 }
-
-/* === Add this to your existing styles.css === */
-
-/* Container for the goal input section */
-.goal-setter {
-  display: flex;
-  align-items: center;
-  gap: 15px; /* Space between input and button */
-  margin-bottom: 30px; /* Space it out from the counter display */
-}
-
-/* Styling for the number input field */
-.goal-input {
-  font-size: 1.2rem;
-  width: 80px;
-  padding: 10px;
-  text-align: center;
-  border: none;
-  border-radius: 8px;
-  color: #4a5668;
-  background-color: #e0e5ec;
-  /* Inset shadow to match the 3D aesthetic */
-  box-shadow: inset 4px 4px 8px #a3b1c6,
-              inset -4px -4px 8px #ffffff;
-}
-
-/* Remove the default arrows from the number input for a cleaner look */
-.goal-input::-webkit-outer-spin-button,
-.goal-input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-.goal-input[type=number] {
-  -moz-appearance: textfield;
-}
-
-/* Add this new CSS to your existing styles.css file */
-
-.next-button {
-  /* Positioning */
-  position: absolute; /* Position relative to the .container */
-  bottom: 20px;
-  right: 20px; /* Changed from left to right */
-
-  /* Layout */
-  display: flex;
-  align-items: center;
-  gap: 8px; /* Space between text and icon */
-  
-  /* Remove default link underline */
-  text-decoration: none;
-
-  /* Appearance */
-  background: none;
-  border: none;
-  font-family: 'Arial', sans-serif;
-  font-size: 1rem;
-  font-weight: bold;
-  color: #246ed6ff;
-  /* color: #8a9ab0;  */
-  /* A soft, non-intrusive color */
-  cursor: pointer;
-  padding: 10px;
-  border-radius: 8px;
-  transition: all 0.2s ease-in-out;
-}
-
-.next-button:hover {
-  background-color: rgba(163, 177, 198, 0.3); /* Subtle hover effect */
-  color: #4a5668; /* Darken text on hover */
-}
-
-/* Style for the SVG icon inside the button */
-.next-button svg {
-  stroke: #8a9ab0; /* Make sure the icon has the same initial color */
-  transition: stroke 0.2s ease-in-out;
-}
-
-.next-button:hover svg {
-  stroke: #4a5668; /* Darken icon on hover */
-}
-/* Paste these updated styles into your styles.css file */
-
-/* STEP 2: The new footer container */
-.footer-container {
-  display: flex; /* Use flexbox to manage layout */
-  justify-content: space-between; /* Pushes children to opposite ends */
-  align-items: center; /* Vertically aligns them */
-  width: 100%; /* Make it span the full width of the main container */
-  margin-top: auto; /* THIS IS THE MAGIC: Pushes the footer to the bottom */
-  padding-top: 20px; /* Add some space above it */
-}
-
-/* A new class for the footer message to remove inline styles */
-.footer-message {
-  color: #8a9ab0;
-  font-size: 0.9rem;
-  /* flex-grow: 1; /* Uncomment this line if you want the text to be centered */
-  /* text-align: center; /* Uncomment this line if you want the text to be centered */
-}
-
-
-/* STEP 3: MODIFY the back-button styles */
-.back-button {
-  /* REMOVE position, bottom, and left properties */
-  /* position: absolute; */
-  /* bottom: 20px; */
-  /* left: 20px; */
-
-  /* The rest of the styles are fine */
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: none;
-  border: none;
-  font-family: 'Arial', sans-serif;
-  font-size: 1rem;
-  font-weight: bold;
-  color: #246ed6ff;
-  cursor: pointer;
-  padding: 10px;
-  border-radius: 8px;
-  transition: all 0.2s ease-in-out;
-}
-
-.back-button:hover {
-  background-color: rgba(163, 177, 198, 0.3);
-  /* color: #4a5668; */
-  color: rgb(21, 101, 84);
-}
-
-.back-button svg {
-  stroke: #8a9ab0;
-  transition: stroke 0.2s ease-in-out;
-}
-
-.back-button:hover svg {
-  stroke: #4a5668;
-}
-
-/* Make sure your .container is a flex column */
-.container {
-  display: flex;
-  flex-direction: column; /* This is essential for margin-top: auto to work */
-  align-items: center;
-  padding: 40px;
-  background-color: #e0e5ec;
-  border-radius: 20px;
-  box-shadow: 9px 9px 16px rgb(163, 177, 198, 0.6),
-    -9px -9px 16px rgba(255, 255, 255, 0.5);
-  font-family: 'Arial', sans-serif;
-  width: 350px;
-  position: relative;
-  /* Add min-height to ensure the footer has space to go to the bottom */
-  min-height: 450px; 
-}
-
-/* --- All your other styles like .button-group, .count-display, etc., remain the same --- */

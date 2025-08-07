@@ -1,0 +1,58 @@
+/* src/components/HomeCounter.css */
+
+/*
+  This file contains styles specific to the HomeCounter component.
+  The .container and navigation styles are still shared from styles.css.
+*/
+
+/* This class centers the main content (count + buttons) vertically */
+.main-content-area {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* This class holds the + and - buttons in a row */
+.controls-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px; /* Space between the + and - buttons */
+  margin-top: 20px; /* Space below the count display */
+}
+
+/* A specific class for the large number display on this page */
+.large-display {
+  font-size: 10rem;
+  font-weight: bold;
+  color: #4a5668;
+  margin-bottom: 0;
+  text-shadow: 1px 1px 1px #fff, -1px -1px 1px #babecc;
+}
+
+/* Styles for the circular + and - buttons */
+.control-button {
+  border: none;
+  width: 80px;
+  height: 80px;
+  font-size: 3rem;
+  font-weight: bold;
+  color: #5b6474;
+  cursor: pointer;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #e4e9f0, #bec5d0);
+  box-shadow: 8px 8px 15px #a3b1c6, -8px -8px 15px #ffffff;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 5px; /* Visual adjustment for symbol centering */
+}
+
+.control-button:active {
+  color: #4a5668;
+  box-shadow: inset 5px 5px 10px #a3b1c6, inset -5px -5px 10px #ffffff;
+}
